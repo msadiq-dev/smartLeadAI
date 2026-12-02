@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * SmartLead AI Breakpoint Strategy (Tailwind CSS v4 defaults, mobile-first):
+ *   base : < 40rem  (< 640px)  - Phones (360, 390, 430) + narrow portrait (600)
+ *   sm   : 40rem    (>= 640px) - Wide phones / small portrait tablets
+ *   md   : 48rem    (>= 768px) - Portrait tablets (768, 820) + landscape phones (800)
+ *   lg   : 64rem    (>= 1024px) - Landscape tablets & small laptops (1024, 1180)
+ *   xl   : 80rem    (>= 1280px) - Desktop (1440+)
+ *
+ * Plain CSS below is restricted to capabilities Tailwind utilities cannot express cleanly:
+ *   1. Safe-area insets for notched iOS/Android viewports (env(safe-area-inset-*))
+ *   2. Hover/fine-pointer isolation (@media (hover: hover) and (pointer: fine))
+ *   3. Reduced-motion accessibility (@media (prefers-reduced-motion: reduce))
+ *   4. Landscape short-viewport header de-sticking (@media (max-height: 480px))
+ *   5. Noto Nastaliq Urdu vertical glyph clearance & keyboard skip-link positioning
+ */
+
+@theme inline {
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-urdu: var(--font-urdu), 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+}
+
+@utility wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Safe-area padding helpers for notched mobile displays */
+.safe-top-bar {
+  padding-top: max(0.375rem, env(safe-area-inset-top, 0px));
+  padding-inline-start: max(1rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-drawer {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-inline-start: max(0px, env(safe-area-inset-left, 0px));
+}
+
+/* Keyboard skip link: hidden until focused */
+.skip-link {
+  position: fixed;
+  inset-block-start: -9999px;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  background-color: #0f766e;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.2);
+}
+
+.skip-link:focus-visible {
+  inset-block-start: max(0.75rem, env(safe-area-inset-top, 0px));
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+
+/* Generous vertical clearance so Noto Nastaliq Urdu ascenders/descenders never clip */
+.urdu-text {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+  padding-block: 0.35rem;
+}
+
+/* On short landscape phones (e.g. 800x360), keep top bars compact and non-sticky so scroll area stays readable */
+@media (max-height: 480px) and (orientation: landscape) {
+  .app-topbar {
+    position: static;
+    padding-block: 0.25rem;
+  }
+}
+
+/* Keep the 300px Cloudflare Turnstile iframe inside narrow 320px-375px viewports without clipping or page scroll */
+.turnstile-shell {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 389px) {
+  .turnstile-shell > div {
+    transform: scale(0.84);
+    transform-origin: center top;
+  }
+}
+
+/* Subtle clean horizontal scrollbars for mobile pill/tab strips while retaining native touch scroll */
+.tab-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hover polish only on devices with a real hover-capable fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover {
+    border-color: #94a3b8;
+  }
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
