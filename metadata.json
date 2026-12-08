@@ -1,0 +1,6 @@
+{
+  "name": "SmartLead AI",
+  "description": "Multi-tenant B2B SaaS for lead capture, AI qualification, and Urdu/Roman Urdu/English reply drafting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

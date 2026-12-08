@@ -1,0 +1,251 @@
+{
+  "common": {
+    "brandName": "SmartLead AI",
+    "skipToContent": "Skip to main content",
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "blog": "Blog",
+      "contact": "Contact",
+      "startFree": "Start Free",
+      "switchLanguageLabel": "اردو",
+      "switchLanguageAriaLabel": "Switch language to Urdu",
+      "primaryAriaLabel": "Primary navigation",
+      "mobileAriaLabel": "Mobile primary navigation"
+    },
+    "footer": {
+      "tagline": "Lead capture, grounded AI qualification, and human-approved WhatsApp and email replies in English, Urdu, and Roman Urdu for Pakistani real estate and service businesses.",
+      "subTagline": "Built for Pakistani brokerages · Human approval before sending",
+      "productHeading": "Product",
+      "resourcesHeading": "Resources & Legal",
+      "links": {
+        "home": "Home",
+        "features": "Features",
+        "pricing": "Pricing",
+        "faq": "FAQ",
+        "agencies": "Agencies",
+        "blog": "Blog",
+        "contact": "Contact",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "login": "Sign in",
+        "signup": "Create workspace"
+      },
+      "copyrightSuffix": "SmartLead AI. All rights reserved.",
+      "languagesLine": "English · اردو · Roman Urdu"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Reply to Property Inquiries Faster | SmartLead AI",
+      "description": "Capture leads from forms and WhatsApp, qualify in English, Urdu, or Roman Urdu with Gemini AI, and reply only after human approval."
+    },
+    "hero": {
+      "eyebrow": "Built for Pakistani real estate & service teams",
+      "title": "Reply to property inquiries in minutes — in Urdu, Roman Urdu, and English",
+      "subtitle": "Capture, qualify, and reply to leads faster in English, Urdu, and Roman Urdu with SmartLead AI for Pakistani businesses. Every draft is grounded in your approved agency facts and waits for a team member before anything goes out.",
+      "primaryCta": "Create free workspace",
+      "secondaryCta": "Explore features",
+      "footnote": "No auto-sending by default · Human review on every reply · 15-minute setup",
+      "imageAlt": "Pakistani real estate advisors reviewing incoming client inquiries together at an office desk"
+    },
+    "features": {
+      "eyebrow": "Core capabilities",
+      "title": "Stop losing serious buyers to slow, scattered responses",
+      "subtitle": "Designed around how property buyers and tenants actually inquire in Lahore, Karachi, Islamabad, and overseas communities.",
+      "items": [
+        {
+          "number": "01.",
+          "title": "Grounded AI replies in English, Urdu, and Roman Urdu",
+          "description": "Every incoming inquiry is summarized with priority and intent, then paired with an editable draft matching your prospect’s language—switching between Urdu script (RTL), Roman Urdu, and English in one click.",
+          "href": "/features#urdu-replies",
+          "linkLabel": "See multilingual reply workflow"
+        },
+        {
+          "number": "02.",
+          "title": "One inbox for forms, portal CSVs, and call-ins",
+          "description": "Collect inquiries through hosted links or website embeds, normalize Pakistani phone numbers automatically, and deduplicate spreadsheet uploads.",
+          "href": "/features#lead-capture",
+          "linkLabel": "Explore lead capture"
+        },
+        {
+          "number": "03.",
+          "title": "Automatic follow-up reminders",
+          "description": "Logging a WhatsApp or email reply schedules a 24-hour reminder automatically so warm buyers never drop off between weekend site visits.",
+          "href": "/features#reminders",
+          "linkLabel": "How follow-up reminders work"
+        }
+      ]
+    },
+    "workflow": {
+      "eyebrow": "How it works",
+      "title": "From inquiry submission to verified follow-up in four steps",
+      "steps": [
+        {
+          "step": "01.",
+          "title": "Capture every inquiry in one place",
+          "body": "Share your hosted SmartLead AI form link, embed the snippet on your agency site, or import portal CSV exports in under two minutes."
+        },
+        {
+          "step": "02.",
+          "title": "Qualify automatically with approved facts",
+          "body": "Gemini AI reads the inquiry inside isolated tags, detects language, scores urgency, and drafts a response using only your approved Knowledge Base."
+        },
+        {
+          "step": "03.",
+          "title": "Review, edit, or switch language",
+          "body": "Coordinators see missing-information flags right beside the draft, verify plot rates or availability manually, and adjust wording before sending."
+        },
+        {
+          "step": "04.",
+          "title": "Reply via WhatsApp or Email and track follow-ups",
+          "body": "Click once to open WhatsApp with your approved reply pre-filled or send a tracked email—while a 24-hour reminder keeps the thread on schedule."
+        }
+      ]
+    },
+    "whatsapp": {
+      "eyebrow": "WhatsApp-assisted workflow",
+      "title": "Keep your own WhatsApp number — zero risky bots",
+      "bodyPrefix": "SmartLead AI never scrapes personal WhatsApp sessions or blasts unapproved messages through unofficial APIs. Once an advisor edits and approves the AI draft, a single click opens",
+      "bodySuffix": "with the prospect’s clean phone digits and approved message pre-filled in your own WhatsApp or WhatsApp Business app.",
+      "bullets": [
+        "Logs the WhatsApp contact event automatically on the lead timeline",
+        "Updates lead status from New or AI Qualified to Contacted",
+        "Schedules a 24-hour reminder if the prospect still needs follow-up"
+      ]
+    },
+    "trust": {
+      "eyebrow": "Trust and accuracy controls",
+      "title": "AI never invents prices; a human approves",
+      "body": "Generic AI tools guess plot rates, discounts, or possession dates. SmartLead AI is restricted strictly to facts you approve inside your Knowledge Base. When pricing, availability, or legal status is missing, the AI states that your team will confirm and lists those gaps for review.",
+      "bullets": [
+        "Auto-send defaults to off and requires explicit owner confirmation",
+        "Low-confidence inquiries are flagged with Needs Human Review",
+        "Each agency’s leads and knowledge stay isolated with PostgreSQL RLS"
+      ]
+    },
+    "faq": {
+      "eyebrow": "Common questions",
+      "title": "Clear answers before you start",
+      "readAll": "Read all 12 FAQs",
+      "items": [
+        {
+          "question": "Does SmartLead AI ever invent property prices or availability?",
+          "answer": "No. The AI only uses approved items from your Knowledge Base. When pricing, plot availability, discounts, or legal status are missing from approved facts, it explicitly states that your team will confirm and flags the lead for human review."
+        },
+        {
+          "question": "Does SmartLead AI send messages automatically without approval?",
+          "answer": "Auto-send is turned off by default. Every AI summary and suggested reply stays as an editable draft inside your workspace so a broker or coordinator reviews and approves it before sending via WhatsApp or email."
+        },
+        {
+          "question": "Which languages does SmartLead AI detect and draft in?",
+          "answer": "It detects incoming inquiries in English, Urdu (Nastaliq/Arabic script with right-to-left layout), and Roman Urdu, and drafts replies in the prospect’s language. Staff can switch any draft between English, Urdu, and Roman Urdu in one click."
+        },
+        {
+          "question": "How does WhatsApp integration work? Will my number get banned?",
+          "answer": "SmartLead AI uses WhatsApp-assisted click-to-chat (wa.me links pre-filled with your approved draft) rather than unofficial bulk automation or third-party scraping. You reply directly from your own WhatsApp or WhatsApp Business app, keeping your number safe."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Ready to answer your next inquiry in under five minutes?",
+      "subtitle": "Create your agency workspace, add your starter FAQs, and publish your inquiry form today.",
+      "primaryButton": "Create workspace",
+      "secondaryButton": "Talk to our team"
+    }
+  },
+  "leadForm": {
+    "meta": {
+      "title": "Send an Inquiry",
+      "description": "Submit your inquiry directly to the business."
+    },
+    "header": {
+      "eyebrow": "Inquiry form",
+      "subtitle": "Share your details below and the team will follow up with you shortly.",
+      "switchToOtherLanguage": "اردو"
+    },
+    "fields": {
+      "nameLabel": "Full name",
+      "namePlaceholder": "e.g. Ayesha Khan",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "phoneLabel": "Phone number",
+      "phoneOptionalHint": "Optional",
+      "phonePlaceholder": "0300 1234567",
+      "phoneHelpText": "Pakistani numbers like 0300 1234567 or international +92 format.",
+      "preferredLanguageLabel": "Preferred reply language",
+      "preferredLanguageOptionalHint": "Optional",
+      "languageOptions": [
+        { "value": "", "label": "Auto-detect from my message" },
+        { "value": "en", "label": "English" },
+        { "value": "ur", "label": "Urdu (اردو)" },
+        { "value": "roman_urdu", "label": "Roman Urdu" }
+      ],
+      "inquiryLabel": "How can we help?",
+      "inquiryPlaceholder": "Share what you are looking for, preferred area or service, timeline, or budget...",
+      "consentTemplate": "I agree that {businessName} may store and use my details to reply to this inquiry in line with the {privacyLink}.",
+      "privacyLinkLabel": "Privacy Policy",
+      "honeypotLabel": "Company website"
+    },
+    "verification": {
+      "label": "Security check",
+      "missingWidget": "Verification widget is unavailable right now. Please try again later.",
+      "requiredError": "Please complete the security verification check.",
+      "failedError": "Security check could not be verified. Please try again."
+    },
+    "actions": {
+      "submit": "Send inquiry",
+      "submitting": "Sending inquiry...",
+      "sendAnother": "Send another inquiry"
+    },
+    "success": {
+      "title": "Inquiry received",
+      "descriptionTemplate": "Thank you. Your inquiry has been sent to {businessName}. A team member will review your message and respond soon."
+    },
+    "unavailable": {
+      "title": "Form unavailable",
+      "description": "This inquiry form is either inactive or could not be found. Please contact the business directly."
+    },
+    "validation": {
+      "formInvalid": "Form reference is missing or invalid.",
+      "nameRequired": "Please enter your name.",
+      "nameTooLong": "Name must be 200 characters or fewer.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneTooLong": "Phone number is too long.",
+      "phoneInvalid": "Please enter a valid phone number (for example 0300 1234567 or +923001234567).",
+      "inquiryRequired": "Please enter your inquiry.",
+      "inquiryTooLong": "Inquiry must be 5,000 characters or fewer.",
+      "consentRequired": "Please agree to the privacy notice before submitting."
+    },
+    "errors": {
+      "generic": "Could not send your inquiry right now. Please try again.",
+      "network": "Network error. Please check your connection and try again.",
+      "rateLimited": "Too many submissions from your connection. Please wait a few minutes and try again.",
+      "quotaExceeded": "This business cannot accept new inquiries right now.",
+      "consentRequired": "Please agree to the privacy notice before submitting.",
+      "formUnavailable": "Form unavailable"
+    },
+    "footer": {
+      "poweredByPrefix": "Inquiry capture by",
+      "brandName": "SmartLead AI"
+    }
+  },
+  "unsubscribe": {
+    "meta": {
+      "title": "Unsubscribe",
+      "description": "Confirm opting out of future email follow-ups."
+    },
+    "heading": "Email preferences",
+    "prompt": "Confirm below if you no longer want to receive email replies or follow-ups from this business.",
+    "missingTokenError": "This unsubscribe link is missing a verification token. Please use the exact link from your email.",
+    "successTitle": "Unsubscribed",
+    "successFallback": "You have been unsubscribed from future emails.",
+    "errorFallback": "This unsubscribe link is invalid or has expired.",
+    "networkError": "Network error. Please try again in a moment.",
+    "submitButton": "Confirm unsubscribe",
+    "submittingButton": "Processing…"
+  }
+}

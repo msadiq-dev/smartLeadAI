@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+.vercel
+.DS_Store
+*.log
+*.tsbuildinfo
+.aistudio/
+.env*
+.env.local
+!.env.example
