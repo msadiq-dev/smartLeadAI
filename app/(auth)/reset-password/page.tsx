@@ -13,7 +13,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ResetPasswordPage() {
+export default async function ResetPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
+  const isExpired = params.error === 'expired';
   let hasSession = false;
 
   // Verify the user arrived via a valid password recovery link before rendering the form.
@@ -32,11 +38,12 @@ export default async function ResetPasswordPage() {
     return (
       <div>
         <h1 className="text-xl font-semibold text-slate-900">
-          Reset link required
+          {isExpired ? 'Reset link expired' : 'Reset link required'}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Open the password reset link from your email, or request a new one
-          below.
+          {isExpired
+            ? 'This password reset link is invalid or has expired. Please request a new reset link below.'
+            : 'Open the password reset link from your email, or request a new one below.'}
         </p>
         <div className="mt-6">
           <Link
