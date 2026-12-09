@@ -11,6 +11,12 @@ export async function lookupPublicFormBusinessName(
     return null;
   }
 
+  // TEMP DEBUG: shows whether the env variables exist on Vercel (no secrets printed).
+  console.error('[form-debug] env', {
+    hasUrl: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    hasServiceKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+  });
+
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -26,6 +32,13 @@ export async function lookupPublicFormBusinessName(
     .eq('active', true)
     .maybeSingle();
 
+  // TEMP DEBUG: result of the form query.
+  console.error('[form-debug] form', {
+    found: Boolean(formRow),
+    code: formError?.code,
+    message: formError?.message,
+  });
+
   if (formError || !formRow) {
     return null;
   }
@@ -35,6 +48,13 @@ export async function lookupPublicFormBusinessName(
     .select('name')
     .eq('id', formRow.tenant_id)
     .maybeSingle();
+
+  // TEMP DEBUG: result of the tenant query.
+  console.error('[form-debug] tenant', {
+    found: Boolean(tenantRow?.name),
+    code: tenantError?.code,
+    message: tenantError?.message,
+  });
 
   if (tenantError || !tenantRow?.name) {
     return null;
