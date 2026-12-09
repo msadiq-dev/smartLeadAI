@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import Link from 'next/link';
 import { signUpAction, type AuthActionState } from '@/app/(auth)/actions';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 
 const initialState: AuthActionState = {};
 
@@ -74,15 +75,13 @@ export function SignUpForm() {
           >
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             required
             minLength={8}
             autoComplete="new-password"
             placeholder="Minimum 8 characters"
-            className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
         </div>
 

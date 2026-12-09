@@ -16,7 +16,7 @@ export interface AuthActionState {
   message?: string;
 }
 
-// Resolve canonical base URL for email confirmation and password reset links.
+// Resolve canonical base URL for password reset links.
 async function getSiteUrl(): Promise<string> {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {
@@ -101,7 +101,7 @@ export async function signUpAction(
       error.code === 'user_already_exists' ||
       /already registered|already exists/i.test(error.message)
     ) {
-      return { error: 'Email already registered. Please sign in instead.' };
+      return { error: 'Email already registered. Please sign in.' };
     }
     if (error.code === 'weak_password') {
       return { error: 'Password is too weak. Please choose at least 8 characters.' };
@@ -127,7 +127,7 @@ export async function signUpAction(
     Array.isArray(data.user.identities) &&
     data.user.identities.length === 0
   ) {
-    return { error: 'Email already registered. Please sign in instead.' };
+    return { error: 'Email already registered. Please sign in.' };
   }
 
   // Do not leave the user signed in after registration; require explicit login.
@@ -159,17 +159,13 @@ export async function signInAction(
   });
 
   if (error || !authData.user) {
+    // Log Supabase error details server-side for diagnostics; never log credentials.
     console.error('[auth:login] Supabase sign-in failed', {
       code: error?.code ?? null,
       status: error?.status ?? null,
       message: error?.message ?? 'No user returned',
     });
 
-    if (error?.code === 'email_not_confirmed') {
-      return {
-        error: 'Please confirm your email address before signing in.',
-      };
-    }
     if (error?.status === 429 || error?.code === 'over_request_rate_limit') {
       return {
         error: 'Too many sign-in attempts. Please wait a moment and try again.',

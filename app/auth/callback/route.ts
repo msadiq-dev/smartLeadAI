@@ -12,7 +12,7 @@ const VALID_OTP_TYPES: ReadonlySet<EmailOtpType> = new Set([
   'email',
 ]);
 
-// Exchanges Supabase email confirmation or password recovery tokens for a cookie session.
+// Exchanges Supabase password recovery or auth callback tokens for a cookie session.
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get('code');
@@ -94,5 +94,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}/reset-password?error=expired`);
   }
 
-  return NextResponse.redirect(`${origin}/login?error=confirmation_failed`);
+  return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
 }

@@ -21,13 +21,13 @@ export default async function LoginPage({
     : undefined;
 
   const initialError =
-    params.error === 'confirmation_failed'
-      ? 'That verification or reset link is invalid or has expired. Please try again.'
+    params.error === 'auth_callback_failed'
+      ? 'That sign-in or reset link is invalid or has expired. Please try again.'
       : undefined;
 
   const initialMessage =
     params.registered === '1'
-      ? 'Account created. Please sign in.'
+      ? 'Account created successfully. Please sign in.'
       : undefined;
 
   return (

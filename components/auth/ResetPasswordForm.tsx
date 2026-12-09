@@ -6,6 +6,7 @@ import {
   resetPasswordAction,
   type AuthActionState,
 } from '@/app/(auth)/actions';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 
 const initialState: AuthActionState = {};
 
@@ -41,15 +42,13 @@ export function ResetPasswordForm() {
           >
             New password
           </label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             required
             minLength={8}
             autoComplete="new-password"
             placeholder="Minimum 8 characters"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
         </div>
 
@@ -60,15 +59,13 @@ export function ResetPasswordForm() {
           >
             Confirm new password
           </label>
-          <input
+          <PasswordInput
             id="confirmPassword"
             name="confirmPassword"
-            type="password"
             required
             minLength={8}
             autoComplete="new-password"
             placeholder="Re-enter your new password"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
         </div>
 

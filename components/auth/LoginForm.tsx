@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import Link from 'next/link';
 import { signInAction, type AuthActionState } from '@/app/(auth)/actions';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 
 const initialState: AuthActionState = {};
 
@@ -85,13 +86,11 @@ export function LoginForm({
               Forgot password?
             </Link>
           </div>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             required
             autoComplete="current-password"
-            className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
         </div>
 
